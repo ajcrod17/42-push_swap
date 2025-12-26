@@ -1,12 +1,12 @@
 *This project has been created as part of the 42 curriculum by acaldeir*
 
-# push_swap
+# push\_swap
 
 A sorting algorithm project that challenges you to sort a stack of integers using a limited set of operations, with the goal of using the minimum number of moves.
 
 ## Description
 
-push_swap is a 42 school project focused on algorithm optimization and data structure manipulation. The program receives a list of integers as arguments and outputs a sequence of instructions to sort them using two stacks (a and b) and a specific set of allowed operations.
+push\_swap is a 42 school project focused on algorithm optimization and data structure manipulation. The program receives a list of integers as arguments and outputs a sequence of instructions to sort them using two stacks (a and b) and a specific set of allowed operations.
 
 ### Goal
 
@@ -31,9 +31,7 @@ For 3 elements: specialized 3-element sorting routine
 
 ### Compilation
 
-```
 make
-```
 
 This creates the `push_swap` executable.
 
@@ -41,22 +39,21 @@ This creates the `push_swap` executable.
 
 Run:
 
-```
-./push_swap [list of integers]
-```
+./push\_swap \[list of integers\]
 
 Examples:
 
-```
-# Sort 5 random numbers
-./push_swap 4 67 3 87 23
+\# Sort 5 random numbers
 
-# With negative numbers
-./push_swap -2 1 -5 4 0
+./push\_swap 4 67 3 87 23
 
-# Single quoted argument
-./push_swap "3 2 1 0"
-```
+\# With negative numbers
+
+./push\_swap \-2 1 \-5 4 0
+
+\# Single quoted argument
+
+./push\_swap "3 2 1 0"
 
 **Output:** A list of operations to sort the stack (one per line)
 
@@ -67,10 +64,10 @@ Examples:
 - `ss` : sa and sb simultaneously  
 - `pa` : push top element of b to a  
 - `pb` : push top element of a to b  
-- `ra` : rotate stack a (shift up all elements by 1)  
+- `ra` : rotate stack a (shift up all elements by 1\)  
 - `rb` : rotate stack b  
 - `rr` : ra and rb simultaneously  
-- `rra` : reverse rotate stack a (shift down all elements by 1)  
+- `rra` : reverse rotate stack a (shift down all elements by 1\)  
 - `rrb` : reverse rotate stack b  
 - `rrr` : rra and rrb simultaneously
 
@@ -79,7 +76,7 @@ Examples:
 The program outputs `Error` (followed by a newline) to stderr and exits when:
 
 - Arguments contain non-numeric characters  
-- Arguments contain numbers outside the INT range (-2147483648 to 2147483647)  
+- Arguments contain numbers outside the INT range (-2147483648 to 2147483647\)  
 - There are duplicate numbers
 
 ### Performance Benchmarks
@@ -93,13 +90,10 @@ The program outputs `Error` (followed by a newline) to stderr and exits when:
 
 Build first:
 
-```sh
 make && make bonus
-```
 
 Quick checks:
-
-```sh
+```bash
 # Small case
 ./push_swap 2 1 | ./checker 2 1
 
@@ -107,16 +101,15 @@ Quick checks:
 ARG=$(shuf -i 1-100 -n 5 | tr '\n' ' ')
 ./push_swap $ARG | ./checker $ARG
 
-# Random 100 numbers with bundled Linux checker
+# Random 100 numbers - verify with both checkers (sequential)
 ARG=$(shuf -i 1-500 -n 100 | tr '\n' ' ')
-./push_swap $ARG | tee >(./checker $ARG) | ./checker_linux $ARG
+./push_swap $ARG > ops.txt
+./checker $ARG < ops.txt && ./checker_linux $ARG < ops.txt
 ```
 
 Memory leaks (if `valgrind` is available):
 
-```sh
-valgrind --leak-check=full --error-exitcode=1 ./push_swap 5 3 1 2 4 >/dev/null
-```
+valgrind \--leak-check=full \--error-exitcode=1 ./push\_swap 5 3 1 2 4
 
 ## Technical Choices
 
@@ -133,15 +126,15 @@ valgrind --leak-check=full --error-exitcode=1 ./push_swap 5 3 1 2 4 >/dev/null
 
 ### Code Organization
 
-- `parse.c`: Input validation and parsing
-- `parse_split.c`: String tokenization (handles multiple arguments or single quoted argument)
-- `parse_utils.c`: Helper functions (digit checking, duplicate detection, etc.)
-- `build_stack.c`: Stack construction and index calculation
-- `push_swap.c`: Main entry point
-- `base_moves.c`: Basic stack operations (swap, push, rotate)
-- `rotate_moves.c`: Additional rotation operations
-- `turk_sort.c`: Main sorting algorithm implementation
-- `turk_sort_calcs.c`: Cost calculation for optimal move selection
+- `parse.c`: Input validation and parsing  
+- `parse_split.c`: String tokenization (handles multiple arguments or single quoted argument)  
+- `parse_utils.c`: Helper functions (digit checking, duplicate detection, etc.)  
+- `build_stack.c`: Stack construction and index calculation  
+- `push_swap.c`: Main entry point  
+- `base_moves.c`: Basic stack operations (swap, push, rotate)  
+- `rotate_moves.c`: Additional rotation operations  
+- `turk_sort.c`: Main sorting algorithm implementation  
+- `turk_sort_calcs.c`: Cost calculation for optimal move selection  
 - `turk_sort_do.c`: Move execution routines
 
 ## Features
@@ -160,13 +153,14 @@ valgrind --leak-check=full --error-exitcode=1 ./push_swap 5 3 1 2 4 >/dev/null
 - **Sorting Algorithms:**  
     
   - [Turk Sort Algorithm explanation](https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a)  
-   - [Push-swap Turk algorithm explained in 6 steps](https://pure-forest.medium.com/push-swap-turk-algorithm-explained-in-6-steps-4c6650a458c0)  
-   - [Push-swap overview by Ayogun](https://medium.com/@ayogun/push-swap-c1f5d2d41e97)  
-   - [Dan Sylvain’s push_swap implementation](https://dansylvain.com/blog/algorithm/my-implementation-of-the-42-push-swap-project)  
-   - [push_swap visualization tool](https://github.com/o-reo/push_swap_visualizer)
+  - [Push-swap Turk algorithm explained in 6 steps](https://pure-forest.medium.com/push-swap-turk-algorithm-explained-in-6-steps-4c6650a458c0)  
+  - [Push-swap overview by Ayogun](https://medium.com/@ayogun/push-swap-c1f5d2d41e97)  
+  - [Dan Sylvain’s push\_swap implementation](https://dansylvain.com/blog/algorithm/my-implementation-of-the-42-push-swap-project)  
+  - [push\_swap visualization tool](https://github.com/o-reo/push_swap_visualizer)  
+  - [push\_swap tester](https://github.com/LeoFu9487/push_swap_tester.git)
 
 
-- **42 Subject:** push_swap project PDF (available on intra.42.fr)
+- **42 Subject:** push\_swap project PDF (available on intra.42.fr)
 
 ### AI Usage
 
@@ -177,7 +171,10 @@ valgrind --leak-check=full --error-exitcode=1 ./push_swap 5 3 1 2 4 >/dev/null
    - Helped understand valgrind output and trace allocation/deallocation patterns  
    - Helped understand edge cases where partial string allocations weren't properly freed
 
+   
+
 2. **Documentation:**  
      
-   - Helped in cleaning and making function comments more comprehensive
+   - Helped in cleaning and making function comments more comprehensive  
    - Cleaned and structured this README for more clarity.
+

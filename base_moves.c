@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   base_moves.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: acaldeir <acaldeir@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: acaldeir <acaldeir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 15:57:53 by acaldeir          #+#    #+#             */
-/*   Updated: 2025/12/22 12:43:00 by acaldeir         ###   ########.fr       */
+/*   Updated: 2025/12/25 21:33:13 by acaldeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static void	push(t_stack **head1, t_stack **head2)
 {
 	t_stack	*tmp;
 
-	if (!head1)
+	if (!head1 || !*head1)
 		return ;
 	tmp = (*head1)->next;
 	(*head1)->next = *head2;

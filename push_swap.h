@@ -6,7 +6,7 @@
 /*   By: acaldeir <acaldeir@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/11 14:30:07 by acaldeir          #+#    #+#             */
-/*   Updated: 2025/12/22 12:09:11 by acaldeir         ###   ########.fr       */
+/*   Updated: 2025/12/22 16:40:57 by acaldeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,12 @@ int			absolute(int n);
 long int	ft_atoi(const char *s);
 
 /* base_moves.c */
-void			swap_push_mvs(t_stack **sta, t_stack **stb,
+void		swap_push_mvs(t_stack **sta, t_stack **stb,
 				char *operation, int print);
-void			sort_three(t_stack **st, int print);
+void		sort_three(t_stack **st, int print);
 
 /* rotate_moves.c */
-void			rotate_mvs(t_stack **sta, t_stack **stb, char *operation,
+void		rotate_mvs(t_stack **sta, t_stack **stb, char *operation,
 				int print);
 
 /* push_swap.c */

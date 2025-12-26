@@ -6,7 +6,7 @@
 /*   By: acaldeir <acaldeir@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 11:21:31 by acaldeir          #+#    #+#             */
-/*   Updated: 2025/12/22 12:48:45 by acaldeir         ###   ########.fr       */
+/*   Updated: 2025/12/26 09:18:50 by acaldeir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ static void	rev_rot(t_stack **top)
 	t_stack	*prev_bottom;
 	t_stack	*new_bottom;
 
+	if (!top || !*top || !(*top)->next)
+		return ;
 	prev_bottom = *top;
 	while (prev_bottom->next)
 		prev_bottom = prev_bottom->next;
@@ -37,6 +39,8 @@ static void	rot(t_stack **top)
 	t_stack	*prev_top;
 	t_stack	*bottom;
 
+	if (!top || !*top || !(*top)->next)
+		return ;
 	prev_top = *top;
 	*top = (*top)->next;
 	bottom = *top;
